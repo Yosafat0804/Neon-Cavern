@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3 uid="uid://cm7rqpt2cxx82"]
+
+[ext_resource type="Shader" uid="uid://cf8gxm6u5bkhj" path="res://ui/screen_transition/scene_transition_screen.gdshader" id="1_8rik2"]
+[ext_resource type="Texture2D" uid="uid://bmlg6ql5qyg3f" path="res://ui/screen_transition/Craters_04-128x128.png" id="2_ubf32"]
+[ext_resource type="Texture2D" uid="uid://cx4mef10f4pnp" path="res://ui/screen_transition/Cracks_02-128x128.png" id="3_u7pyx"]
+[ext_resource type="Theme" uid="uid://bb17ypuotqcbc" path="res://ui/theme/game_theme.tres" id="4_u7pyx"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_agqh6"]
+shader = ExtResource("1_8rik2")
+shader_parameter/noise_texture = ExtResource("3_u7pyx")
+shader_parameter/dissolve_noise_texture = ExtResource("2_ubf32")
+shader_parameter/colour_1 = Color(0.84705883, 0.15686275, 0.49803922, 1)
+shader_parameter/colour_2 = Color(0.22352941, 0.101960786, 0.32941177, 1)
+shader_parameter/tiling_factor = 2.50000007125
+shader_parameter/move_speed = 0.1
+shader_parameter/subtraction_speed = 2.50000011549012
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_4y07f"]
+
+[node name="SceneTransitionScreen" type="CanvasLayer"]
+
+[node name="TextureRect" type="TextureRect" parent="."]
+material = SubResource("ShaderMaterial_agqh6")
+anchors_preset = -1
+anchor_top = -0.069000006
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = 18.630001
+offset_right = 480.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("CanvasTexture_4y07f")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_u7pyx")
+
+[node name="Label" type="Label" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+theme_override_colors/font_shadow_color = Color(0.59607846, 0.21176471, 0.70980394, 1)
+text = "LOADING"

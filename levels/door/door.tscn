@@ -1,0 +1,82 @@
+[gd_scene load_steps=9 format=3 uid="uid://cqtkeet3te1vs"]
+
+[ext_resource type="Script" uid="uid://ostpk7s2dhw8" path="res://levels/door/door.gd" id="1_gxcpb"]
+[ext_resource type="Texture2D" uid="uid://btbouhes48wgn" path="res://levels/door/gate-03.png" id="1_vsts4"]
+[ext_resource type="Texture2D" uid="uid://bq6kc0ls0lb8e" path="res://levels/door/gate-02.png" id="3_0w423"]
+[ext_resource type="Texture2D" uid="uid://blb2ei4iqux71" path="res://levels/door/gate-01.png" id="4_51p5e"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wi0yu"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_vsts4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_0w423")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_51p5e")
+}],
+"loop": false,
+"name": &"close",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_51p5e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_0w423")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_vsts4")
+}],
+"loop": false,
+"name": &"open",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0w423"]
+size = Vector2(37, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gxcpb"]
+size = Vector2(7, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_51p5e"]
+size = Vector2(49.5, 48)
+
+[node name="Door" type="StaticBody2D"]
+script = ExtResource("1_gxcpb")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -48)
+sprite_frames = SubResource("SpriteFrames_wi0yu")
+animation = &"open"
+autoplay = "close"
+centered = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(18.5, -24)
+shape = SubResource("RectangleShape2D_0w423")
+
+[node name="ExitArea2D" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitArea2D"]
+position = Vector2(3.5, -24)
+shape = SubResource("RectangleShape2D_gxcpb")
+debug_color = Color(0.7490196, 0.44705883, 0.3254902, 0.41960785)
+
+[node name="ActivateDoorArea2D" type="Area2D" parent="."]
+collision_layer = 32
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ActivateDoorArea2D"]
+position = Vector2(62.75, -24)
+shape = SubResource("RectangleShape2D_51p5e")
+debug_color = Color(0.42745098, 0.5921569, 0.3254902, 0.41960785)
+
+[connection signal="body_entered" from="ExitArea2D" to="." method="_on_exit_area_2d_body_entered"]
+[connection signal="body_entered" from="ActivateDoorArea2D" to="." method="_on_activate_door_area_2d_body_entered"]
+[connection signal="body_exited" from="ActivateDoorArea2D" to="." method="_on_activate_door_area_2d_body_exited"]

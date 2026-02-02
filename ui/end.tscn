@@ -1,0 +1,55 @@
+[gd_scene load_steps=5 format=3 uid="uid://dnqjf73v1q8n0"]
+
+[ext_resource type="Script" uid="uid://nk4bx81q5kfi" path="res://scripts/end.gd" id="1_j8qh2"]
+[ext_resource type="Texture2D" uid="uid://cdnskd0lq2a6r" path="res://background/background.png" id="1_ta184"]
+[ext_resource type="FontFile" uid="uid://305xivcfaa6d" path="res://ui/theme/GravityRegular5.ttf" id="2_j8qh2"]
+[ext_resource type="FontFile" uid="uid://djpl67io0j1lu" path="res://ui/theme/arial.ttf" id="3_uafu2"]
+
+[node name="end" type="CanvasLayer"]
+script = ExtResource("1_j8qh2")
+
+[node name="Background" type="Sprite2D" parent="."]
+position = Vector2(249, 135.00002)
+scale = Vector2(2.0708332, 1.5738634)
+texture = ExtResource("1_ta184")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 508.0
+offset_bottom = 276.0
+color = Color(0, 0, 0, 0.8)
+metadata/_edit_lock_ = true
+
+[node name="Label" type="Label" parent="."]
+offset_left = 151.0
+offset_top = 88.0
+offset_right = 338.0
+offset_bottom = 118.0
+theme_override_colors/font_color = Color(0.59039724, 2.2765846e-05, 0.44341242, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("2_j8qh2")
+theme_override_font_sizes/font_size = 26
+text = "VICTORY"
+
+[node name="Label2" type="Label" parent="."]
+offset_left = 2.0
+offset_top = 252.0
+offset_right = 189.0
+offset_bottom = 282.0
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_uafu2")
+theme_override_font_sizes/font_size = 6
+text = "Game Dibuat Dengan 💖
+BY BIRA GM"
+
+[node name="Label3" type="Label" parent="."]
+offset_left = 148.0
+offset_top = 130.0
+offset_right = 346.0
+offset_bottom = 152.0
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("3_uafu2")
+theme_override_font_sizes/font_size = 11
+text = "10"
+horizontal_alignment = 1
+vertical_alignment = 1

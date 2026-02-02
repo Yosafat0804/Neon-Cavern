@@ -1,0 +1,113 @@
+[gd_scene load_steps=15 format=3 uid="uid://clreiaf6ofvc4"]
+
+[ext_resource type="Script" uid="uid://c6qt4mepsw1sl" path="res://player/player_death_effect/player_death_effect.gd" id="1_nmfli"]
+[ext_resource type="Texture2D" uid="uid://c4yvhcrh4jkiq" path="res://player/player_death_effect/spark.png" id="1_yqj5o"]
+[ext_resource type="Texture2D" uid="uid://skmtxrc65i3l" path="res://player/player_death_effect/spark_dot.png" id="2_ajjar"]
+
+[sub_resource type="Gradient" id="Gradient_wtdal"]
+colors = PackedColorArray(1, 0.2784314, 1, 1, 0.59607846, 0, 0.89411765, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_i6qre"]
+gradient = SubResource("Gradient_wtdal")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ec8q4"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 35.0
+direction = Vector3(0, -0.5, 0)
+initial_velocity_min = 30.0
+initial_velocity_max = 30.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.099999994
+scale_max = 0.5
+color_ramp = SubResource("GradientTexture1D_i6qre")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l4qkf"]
+atlas = ExtResource("1_yqj5o")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nmfli"]
+atlas = ExtResource("1_yqj5o")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ajjar"]
+atlas = ExtResource("1_yqj5o")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wtdal"]
+atlas = ExtResource("1_yqj5o")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i6qre"]
+atlas = ExtResource("1_yqj5o")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ec8q4"]
+atlas = ExtResource("1_yqj5o")
+region = Rect2(160, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vdu2b"]
+atlas = ExtResource("1_yqj5o")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3sjm7"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l4qkf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nmfli")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ajjar")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wtdal")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i6qre")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ec8q4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vdu2b")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": false,
+"name": &"death_effect",
+"speed": 12.0
+}, {
+"frames": [],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="PlayerDeathEffect" type="Node2D"]
+script = ExtResource("1_nmfli")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+position = Vector2(0, -15)
+amount = 100
+texture = ExtResource("2_ajjar")
+speed_scale = 1.5
+explosiveness = 0.5
+process_material = SubResource("ParticleProcessMaterial_ec8q4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -15)
+sprite_frames = SubResource("SpriteFrames_3sjm7")
+animation = &"death_effect"
+autoplay = "death_effect"
+frame = 7
+frame_progress = 1.0
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

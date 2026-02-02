@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://r6vf7u216yg7"]
+
+[ext_resource type="Script" uid="uid://ipr7f2r7qdwa" path="res://levels/level.gd" id="1_63c5o"]
+[ext_resource type="PackedScene" uid="uid://ccq7lailg8pj6" path="res://player/player.tscn" id="2_hjsbj"]
+[ext_resource type="Script" uid="uid://mhm7qi8syjos" path="res://player/player_camera.gd" id="5_p5284"]
+
+[node name="BaseLevel" type="Node2D"]
+script = ExtResource("1_63c5o")
+
+[node name="Player" parent="." instance=ExtResource("2_hjsbj")]
+position = Vector2(56, -97)
+
+[node name="PlayerCamera2D" type="Camera2D" parent="." node_paths=PackedStringArray("player")]
+position = Vector2(56, -97)
+script = ExtResource("5_p5284")
+player = NodePath("../Player")
